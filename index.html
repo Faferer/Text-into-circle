@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Круг — текст и Markdown в круглые скриншоты</title>
+  <link rel="stylesheet" href="vendor/medeo.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="brand">
+        <div class="brand-mark">◉</div>
+        <div class="brand-text">
+          <h1>Круг</h1>
+          <p>текст и Markdown → круглые PNG</p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Исходник</h2>
+          <label class="switch" title="Разбирать текст как Markdown">
+            <input type="checkbox" id="mdMode" checked />
+            <span>Markdown</span>
+          </label>
+        </div>
+        <textarea id="textInput" spellcheck="false" placeholder="Вставьте текст или перетащите .md-файл.
+
+Поддерживается Markdown:
+# заголовки, **жирный**, *курсив*, `код`, списки, цитаты, таблицы
+![фото](photo.jpg)
+Формулы: $E=mc^2$ и $$\int_0^1 x\,dx$$"></textarea>
+        <div class="row">
+          <button class="btn ghost" id="openFiles">.md и фото</button>
+          <button class="btn ghost" id="openFolder">Папка</button>
+        </div>
+        <div class="drop" id="dropZone">Перетащите .md, .zip, картинки или папку</div>
+        <div class="files" id="fileList"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>Круг</h2></div>
+
+        <label class="field">
+          <span>Диаметр</span>
+          <input type="range" id="size" min="240" max="1200" step="10" value="520" />
+          <output id="sizeOut">520</output>
+        </label>
+
+        <label class="field">
+          <span>Шрифт</span>
+          <input type="range" id="fontSize" min="8" max="48" value="17" />
+          <output id="fontSizeOut">17</output>
+        </label>
+
+        <label class="field">
+          <span>Интерлиньяж</span>
+          <input type="range" id="lineHeight" min="1.1" max="2.6" step="0.05" value="1.55" />
+          <output id="lineHeightOut">1.55</output>
+        </label>
+
+        <label class="field">
+          <span>Отступ</span>
+          <input type="range" id="padding" min="0" max="80" value="18" />
+          <output id="paddingOut">18</output>
+        </label>
+
+        <label class="field">
+          <span>Рамка</span>
+          <input type="range" id="borderWidth" min="0" max="24" value="0" />
+          <output id="borderWidthOut">0</output>
+        </label>
+
+        <div class="grid2">
+          <label class="color">
+            <span>Текст</span>
+            <input type="color" id="textColor" value="#e9e9f2" />
+          </label>
+          <label class="color">
+            <span>Фон</span>
+            <input type="color" id="bgColor" value="#11111c" />
+          </label>
+          <label class="color">
+            <span>Рамка</span>
+            <input type="color" id="borderColor" value="#e94560" />
+          </label>
+          <label class="color">
+            <span>Акцент</span>
+            <input type="color" id="accentColor" value="#e94560" />
+          </label>
+        </div>
+
+        <div class="selects">
+          <label class="select">
+            <span>Гарнитура</span>
+            <select id="fontFamily">
+              <option value="sans">Medeo Sans</option>
+              <option value="serif">Medeo Serif</option>
+              <option value="mono">Medeo Mono</option>
+            </select>
+          </label>
+          <label class="select">
+            <span>Выравнивание</span>
+            <select id="align">
+              <option value="center">По центру</option>
+              <option value="justify">По ширине</option>
+              <option value="left">По левому краю</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="transparent" />
+          <span>Прозрачный фон вне круга</span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button class="btn primary" id="generate">Сгенерировать</button>
+        <p class="hint">Ctrl + Enter — быстрая генерация</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <div class="status" id="status">Готово</div>
+        <div class="toolbar-right">
+          <label class="select small">
+            <span>Экспорт</span>
+            <select id="pixelRatio">
+              <option value="1">1×</option>
+              <option value="2" selected>2×</option>
+              <option value="3">3×</option>
+            </select>
+          </label>
+          <button class="btn ghost" id="downloadZip" disabled>Скачать всё (ZIP)</button>
+        </div>
+      </div>
+      <div class="preview" id="preview">
+        <div class="placeholder">
+          <div class="placeholder-ring"></div>
+          <p>Текст, формулы и фото будут уложены внутрь круга</p>
+          <p class="sub">Перетащите .md-файл или вставьте текст слева</p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <input type="file" id="filePicker" multiple accept=".md,.markdown,.txt,.zip,image/*" hidden />
+  <input type="file" id="folderPicker" webkitdirectory directory multiple hidden />
+  <script>
+    window.MathJax = {
+      startup: { typeset: false },
+      svg: { fontCache: 'local', displayAlign: 'center', displayIndent: '0' },
+      tex: { packages: { '[+]': ['ams', 'boldsymbol', 'mhchem', 'cancel'] } },
+    };
+  </script>
+  <script src="vendor/tex-svg.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="js/files.js"></script>
+  <script src="js/markdown.js"></script>
+  <script src="js/measure.js"></script>
+  <script src="js/blocks.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+/* Medeo: свободная гарнитура для латиницы и кириллицы.
+   DNF Studio, SIL Open Font License 1.1 — https://github.com/DNFDEVS/medeo-font */
+
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('fonts/MedeoSansVariable.woff2') format('woff2-variations'),
+       url('fonts/MedeoSansVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Medeo Sans';
+  src: url('fonts/MedeoSansVariable-Italic.woff2') format('woff2-variations'),
+       url('fonts/MedeoSansVariable-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Medeo Serif';
+  src: url('fonts/MedeoSerif-Regular.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Medeo Mono';
+  src: url('fonts/MedeoMonoVariable.woff2') format('woff2-variations'),
+       url('fonts/MedeoMonoVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: 'Medeo Mono';
+  src: url('fonts/MedeoMonoVariable-Italic.woff2') format('woff2-variations'),
+       url('fonts/MedeoMonoVariable-Italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: block;
+}
