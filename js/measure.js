@@ -176,7 +176,7 @@
 
   async function atomsFromInline(runs, style, opts) {
     const atoms = [];
-    const accent = (opts && opts.accentColor) || '#e94560';
+    const accent = (opts && opts.accentColor) || '#34d399';
 
     for (const run of runs) {
       if (run.type === 'br') {

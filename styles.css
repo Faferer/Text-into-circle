@@ -5,8 +5,8 @@
   --line: #292938;
   --text: #e9e9f2;
   --dim: #8a8aa0;
-  --accent: #e94560;
-  --accent-soft: rgba(233, 69, 96, 0.14);
+  --accent: #34d399;
+  --accent-soft: rgba(52, 211, 153, 0.14);
   --radius: 10px;
 }
 
@@ -320,12 +320,13 @@ select {
   font-weight: 600;
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: #0b0b14;
 }
 
 .btn.primary:hover:not(:disabled) {
-  background: #ff6079;
-  color: #fff;
+  background: #6ee7b7;
+  border-color: #6ee7b7;
+  color: #0b0b14;
 }
 
 /* ---------- main ---------- */

@@ -1,37 +1,43 @@
 <p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/🇷🇺%20Русский-16a34a?style=flat-square" alt="Русский"></a>
-  <a href="README.en.md"><img src="https://img.shields.io/badge/🇬🇧%20English-1f2937?style=flat-square" alt="English"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/Русский-16a34a?style=flat-square" alt="Русский"></a>
+  <a href="README.en.md"><img src="https://img.shields.io/badge/English-1b1b29?style=flat-square" alt="English"></a>
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.png" alt="Круг — текст и Markdown в круглые PNG" width="100%">
+  <img src="assets/readme-banner.png" alt="Круг: текст и Markdown в круглые PNG" width="100%">
 </p>
 
 <p align="center"><strong>Превращает текст и Markdown в круглые PNG-картинки.</strong></p>
-<p align="center">Текст плавно обтекает круг · формулы MathJax · лишнее уезжает на следующую страницу · один статический сайт, работает офлайн.</p>
+<p align="center">Текст обтекает круг, формулы рендерит MathJax, лишнее переносится на следующую страницу. Один статический сайт, работает офлайн.</p>
 
 <p align="center">
   <a href="https://faferer.github.io/Text-into-circle/"><img src="https://img.shields.io/badge/GitHub%20Pages-открыть-16a34a?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-  <a href="https://github.com/Faferer/Text-into-circle/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Faferer/Text-into-circle/ci.yml?branch=main&style=for-the-badge&logo=github&label=Tests" alt="CI Tests"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="MIT License"></a>
-  <img src="https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=for-the-badge&logo=javascript&logoColor=000" alt="Vanilla JavaScript">
-  <img src="https://img.shields.io/badge/MathJax-3.2.2-0f172a?style=for-the-badge" alt="MathJax 3.2.2">
-  <img src="https://img.shields.io/badge/Offline-no%20CDN-16a34a?style=for-the-badge" alt="Offline">
+  <a href="https://github.com/Faferer/Text-into-circle/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Faferer/Text-into-circle/ci.yml?branch=main&style=for-the-badge&logo=github&label=Tests&labelColor=14141f&color=16a34a" alt="CI Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-1b1b29?style=for-the-badge&labelColor=14141f" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/JavaScript-Vanilla-1b1b29?style=for-the-badge&logo=javascript&logoColor=white&labelColor=14141f" alt="Vanilla JavaScript">
+  <img src="https://img.shields.io/badge/Offline-no%20CDN-1b1b29?style=for-the-badge&labelColor=14141f" alt="Offline">
+  <a href="https://github.com/Faferer/Text-into-circle/issues/new/choose"><img src="https://img.shields.io/badge/Issues-open-1b1b29?style=for-the-badge&logo=github&logoColor=white&labelColor=14141f" alt="Issues"></a>
+  <a href="https://boosty.to/faferer"><img src="https://img.shields.io/badge/Boosty-поддержать-1b1b29?style=for-the-badge&logo=boosty&logoColor=white&labelColor=14141f" alt="Boosty"></a>
 </p>
 
-<p align="center">
-  <a href="README.en.md"><img src="https://img.shields.io/badge/%F0%9F%87%AC%F0%9F%87%A7_English-1f2937?style=for-the-badge" alt="English README"></a>
-  <a href="https://github.com/Faferer/Text-into-circle/issues/new/choose"><img src="https://img.shields.io/badge/%F0%9F%90%9B_Issue-334155?style=for-the-badge&logo=github&logoColor=white" alt="Issue"></a>
-  <a href="https://boosty.to/faferer"><img src="https://img.shields.io/badge/Boosty-%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-F15F2C?style=for-the-badge&logo=boosty&logoColor=white" alt="Boosty"></a>
-</p>
-
-> **Круг** — не редактор и не онлайн-сервис, а один статический сайт: вставьте текст или
-> загрузите `.md`, приложение уложит его внутрь круга и отдаст готовый PNG. Файлы
-> обрабатываются прямо в браузере и никуда не отправляются.
+> **Круг** работает как статическая веб-страница: вставьте текст или загрузите `.md`, приложение уложит содержимое внутрь круга и отдаст готовый PNG. Файлы обрабатываются локально в браузере и никуда не отправляются.
 
 > [!TIP]
-> Быстрее всего попробовать онлайн: **[faferer.github.io/Text-into-circle](https://faferer.github.io/Text-into-circle/)**.
-> Для полностью офлайн-работы скачайте репозиторий и откройте `index.html` или `Круг.bat`.
+> Онлайн-версия доступна на **[faferer.github.io/Text-into-circle](https://faferer.github.io/Text-into-circle/)**. Для полностью автономной работы скачайте репозиторий и откройте `index.html` или `Круг.bat`.
+
+## Содержание
+
+- [Скриншоты](#скриншоты)
+- [Возможности](#возможности)
+- [Формулы](#формулы)
+- [Быстрый старт](#быстрый-старт)
+- [Поддерживаемый Markdown](#поддерживаемый-markdown)
+- [Настройки и управление](#настройки-и-управление)
+- [Шрифты](#шрифты)
+- [Структура проекта](#структура-проекта)
+- [Разработка и тесты](#разработка-и-тесты)
+- [Ограничения](#ограничения)
+- [Лицензия и поддержка](#лицензия-и-поддержка)
 
 ## Скриншоты
 
@@ -41,21 +47,13 @@
 
 ## Возможности
 
-- **Markdown целиком.** Заголовки, жирный, курсив, зачёркивание, инлайн-код и блоки кода,
-  списки и чек-боксы, цитаты, таблицы, картинки с подписями и разделители.
-- **Формулы TeX.** Инлайн `$E = mc^2$` и блочные `$$\int_0^1 x^2\,dx$$` рендерятся через
-  MathJax 3.2.2 в SVG-пути и вставляются в canvas. Поддержка `\ce{H2O}`, `\boldsymbol`,
-  `\cancel`, `\color`, `\bbox`, `\unicode` и других расширений уже в комплекте.
-- **Укладка по кругу.** Строки заполняются по хорде, картинки и таблицы вписываются как
-  прямоугольники, а всё, что не поместилось, автоматически переносится на следующую страницу.
-- **Файлы и папки.** Перетащите `.md`, `.markdown`, `.txt`, картинки, `.zip` или целую папку.
-  Картинка из Markdown находится по имени файла — путь `images/photo.png` не обязателен.
-- **Гибкая настройка.** Диаметр 240–1200 px, кегль, интерлиньяж, отступ, рамка, четыре цвета,
-  гарнитура Medeo Sans / Serif / Mono, выравнивание и прозрачный фон вне круга.
-- **Экспорт.** Скачивание PNG по одной странице и архивом ZIP; масштаб 1×, 2× или 3×.
-- **Полностью офлайн.** MathJax, JSZip и шрифты лежат в `vendor/`: ни одного запроса к CDN,
-  телеметрии и сервера. Работает по `file://`, на GitHub Pages и в домашней сети.
-- **Живое превью.** Настройки применяются автоматически, `Ctrl + Enter` запускает генерацию.
+Приложение разбирает Markdown целиком: заголовки, жирный, курсив, зачёркивание, код, списки с чек-боксами, цитаты, таблицы, картинки с подписями и разделители. Строки укладываются по хорде круга, таблицы и картинки вписываются как прямоугольники, а текст, который не поместился, автоматически уходит на следующую страницу.
+
+Встроенный MathJax рендерит инлайн-формулы (`$E = mc^2$`) и выключные блоки (`$$\int_0^1 x^2\,dx$$`) в SVG-пути и рисует их на canvas. Расширения `mhchem` (`\ce{H2O}`), `boldsymbol`, `cancel`, `color`, `bbox`, `unicode`, `physics` и `mathtools` уже включены в локальный бандл.
+
+Можно перетащить в окно `.md`, `.markdown`, `.txt`, отдельные картинки, `.zip`-архив или папку целиком. Картинки из Markdown ищутся по имени файла, поэтому путь вроде `images/photo.png` менять не нужно. Готовые страницы скачиваются по одной в PNG или общим ZIP-архивом в масштабе `1×`, `2×` или `3×`.
+
+Всё необходимое (MathJax, JSZip, шрифты) лежит в `vendor/`, поэтому сайт не делает ни одного запроса к CDN и работает по `file://`, на GitHub Pages и в локальной сети.
 
 ## Формулы
 
@@ -66,99 +64,63 @@
 
 $$ \int_0^1 x^2\,dx = \frac{1}{3} $$
 
-Химия и правки: $\ce{H2O}$, $\cancel{x}$, $\boldsymbol{v}$, $\textcolor{#e94560}{y}$
+Химия и правки: $\ce{H2O}$, $\cancel{x}$, $\boldsymbol{v}$, $\textcolor{#34d399}{y}$
 ```
 
-В `vendor/tex-svg.js` лежит полный бандл MathJax 3.2.2 (`tex-svg-full.js`). Все TeX-пакеты
-(`ams`, `boldsymbol`, `mhchem`, `cancel`, `color`, `bbox`, `unicode`, `physics`, `mathtools`
-и остальные) уже внутри файла: MathJax не пытается докачивать расширения с CDN, поэтому
-формулы не ломаются на GitHub Pages и работают без интернета. Если формула всё же не
-разбирается, приложение показывает её исходный текст `$...$`, не прерывая генерацию.
+В `vendor/tex-svg.js` лежит полный бандл MathJax (`tex-svg-full.js`). Все TeX-пакеты уже внутри этого файла: MathJax не пытается докачивать расширения из сети, поэтому формулы стабильно работают на GitHub Pages и без интернета. Если формулу не удаётся разобрать, приложение выводит её исходный текст `$...$` и продолжает рендер страницы.
 
 ## Быстрый старт
 
-**Онлайн:** откройте [faferer.github.io/Text-into-circle](https://faferer.github.io/Text-into-circle/).
-
-**Windows:** двойной клик по `Круг.bat` — откроется браузер по умолчанию.
-
-**Вручную:** скачайте репозиторий и откройте `index.html` в любом современном браузере.
-Сборка и установка не нужны: это статический HTML, CSS и JavaScript.
-
-## Что можно загрузить
-
-- **`.md` / `.markdown` / `.txt`** — текст с разметкой;
-- **картинки** (`![подпись](файл.png)`) — подхватываются по имени файла;
-- **`.zip`** — архив с `.md` и картинками внутри;
-- **папку целиком** — кнопка «Папка» или перетаскивание.
-
-Если в Markdown написано `![схема](images/dees.png)`, достаточно, чтобы файл с таким именем
-был среди загруженных — путь искать не нужно.
+1. **В браузере:** откройте [faferer.github.io/Text-into-circle](https://faferer.github.io/Text-into-circle/).
+2. **На Windows офлайн:** скачайте репозиторий и запустите `Круг.bat`, он откроет `index.html` в браузере по умолчанию.
+3. **На другой ОС:** скачайте репозиторий и откройте `index.html` напрямую, сборка и сервер не нужны.
 
 ## Поддерживаемый Markdown
 
-| Разметка | Что делает |
+| Разметка | Результат |
 |---|---|
-| `# …` … `###### …` | заголовки (с уменьшением кегля) |
-| `**жирный**`, `*курсив*`, `~~зачёркнутый~~` | выделение |
-| `` `код` `` и блоки ```` ``` ```` | моноширинный, с подложкой |
-| `- пункт`, `1. пункт`, `- [x] задача` | списки и чек-боксы |
-| `> цитата` | с вертикальной чертой |
-| `\| таблица \|` | таблица с подгонкой колонок |
-| `$E=mc^2$`, `$$\int_0^1$$` | формулы (MathJax → SVG → canvas) |
-| `![alt](file.png)` | картинка с подписью |
-| `---` | разделитель |
+| `# …` … `###### …` | Заголовки с уменьшением кегля |
+| `**жирный**`, `*курсив*`, `~~зачёркнутый~~` | Выделение текста |
+| `` `код` `` и блоки ```` ``` ```` | Моноширинный шрифт с подложкой |
+| `- пункт`, `1. пункт`, `- [x] задача` | Списки и чек-боксы |
+| `> цитата` | Цитата с вертикальной чертой |
+| `\| таблица \|` | Таблица с подгонкой ширины колонок |
+| `$E=mc^2$`, `$$\int_0^1$$` | Формулы (MathJax в SVG на canvas) |
+| `![alt](file.png)` | Картинка с подписью |
+| `---` | Горизонтальный разделитель |
 
-## Настройки
+## Настройки и управление
 
-- диаметр, кегль, интерлиньяж, отступ, рамка;
-- цвета текста, фона, рамки и акцента;
-- гарнитура: Medeo Sans / Medeo Serif / Medeo Mono;
-- выравнивание: по центру / по ширине / по левому краю;
-- прозрачный фон вне круга;
-- экспорт в 1×, 2× или 3×.
+На панели слева меняются диаметр (`240–1200 px`), кегль, интерлиньяж, внутренний отступ, толщина рамки, четыре цвета (текст, фон, рамка, акцент), гарнитура (`Medeo Sans`, `Medeo Serif`, `Medeo Mono`), выравнивание (`по центру`, `по ширине`, `по левому краю`) и прозрачный фон за пределами круга.
+
+Настройки применяются автоматически, `Ctrl + Enter` принудительно запускает генерацию. Под каждой страницей есть кнопка скачивания одного PNG, сверху справа доступна выгрузка всех страниц в `ZIP`.
 
 ## Шрифты
 
-В комплекте — гарнитура **Medeo** (Sans, Serif, Mono) от DNF Studio, лицензия
-SIL Open Font License 1.1: [DNFDEVS/medeo-font](https://github.com/DNFDEVS/medeo-font).
+В комплект входит гарнитура **Medeo** (`Sans`, `Serif`, `Mono`) от DNF Studio под лицензией SIL OFL 1.1: [DNFDEVS/medeo-font](https://github.com/DNFDEVS/medeo-font). Файлы лежат в `vendor/fonts/` и подключаются через `vendor/medeo.css`. Перед раскладкой приложение дожидается загрузки начертаний через `document.fonts.load()` и сбрасывает кэш метрик, чтобы `measureText` считал ширину именно по Medeo.
 
-Файлы лежат в `vendor/fonts/`, подключены через `vendor/medeo.css`. Это вариативные WOFF2:
-один файл покрывает веса 100–900, курсив — отдельным файлом. Sans и Mono поддерживают
-кириллицу и латиницу.
-
-Перед раскладкой приложение догружает начертания через `document.fonts.load()` и сбрасывает
-кэш метрик. Без этого `measureText` считал бы по фолбэку, а рисовал бы уже Medeo — буквы
-наезжали бы друг на друга.
-
-## Управление
-
-- `Ctrl + Enter` — сгенерировать;
-- настройки применяются автоматически при изменении;
-- `PNG` под каждой страницей — скачать одну;
-- `Скачать всё (ZIP)` — все страницы архивом.
-
-## Структура
+## Структура проекта
 
 ```text
 index.html            интерфейс и подключение скриптов
-styles.css            оформление
+styles.css            оформление (тёмная тема с зелёным акцентом)
 js/markdown.js        парсер Markdown
 js/measure.js         измерение текста, формулы MathJax, загрузка картинок
 js/blocks.js          блоки: списки, таблицы, код, картинки
 js/layout.js          укладка по кругу (переносы по хорде)
 js/render.js          отрисовка страниц на canvas
-js/files.js           хранилище загруженных файлов
+js/files.js           хранилище загруженных файлов (.md, .zip, папки)
 js/app.js             состояние, превью, экспорт
 assets/               баннер, иконка и скриншоты для README
-vendor/               MathJax (полный SVG-бандл), JSZip, шрифты Medeo
+vendor/               полный бандл MathJax, JSZip, шрифты Medeo
 tests/smoke.mjs       Playwright-проверка формул и генерации
-.github/              шаблоны issue и PR, FUNDING.yml
-Круг.bat              запуск на Windows
+.github/              шаблоны issue и PR, FUNDING.yml, CI
+Круг.bat              быстрый запуск на Windows
 ```
 
 ## Разработка и тесты
 
-Приложение не требует сборки. Для проверки формул и генерации в headless Chromium:
+Проект работает без сборщика. Чтобы прогнать проверку формул и генерации в headless Chromium:
 
 ```bash
 npm ci
@@ -166,26 +128,17 @@ npx playwright install chromium
 npm test
 ```
 
-Тест открывает `index.html` через локальный HTTP-сервер, проверяет, что все TeX-расширения
-рендерятся без внешних запросов и ошибок консоли, затем генерирует страницу с формулами.
+Тест поднимает локальный HTTP-сервер, блокирует внешние запросы и проверяет, что все 25 тестовых формул TeX рендерятся без сетевых обращений и ошибок в консоли.
 
 ## Ограничения
 
-- Математика поддерживает синтаксис TeX, который понимает MathJax; формулы с
-  неподдерживаемыми командами остаются как исходный текст.
-- Гифки и SVG-картинки вставляются как обычные изображения (первый кадр).
-- Очень длинные таблицы сжимаются по кеглю, а не разрываются между страницами.
-- Приложение не сохраняет проекты между перезагрузками: текст живёт только в текущей вкладке.
+- Поддерживается синтаксис TeX из стандартного набора MathJax; неподдерживаемые команды остаются обычным текстом.
+- GIF и SVG вставляются как обычные статичные изображения (первый кадр).
+- Очень длинные таблицы сжимаются по кеглю, чтобы уместиться на одной странице.
+- Текст хранится только в текущей вкладке браузера и не сохраняется между перезагрузками.
 
-## Лицензия и зависимости
+## Лицензия и поддержка
 
-Код проекта распространяется по лицензии **MIT** — см. [LICENSE](LICENSE).
-Сторонние компоненты и их лицензии перечислены в
-[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-Правила участия — в [CONTRIBUTING.md](CONTRIBUTING.md), сообщения об уязвимостях — в
-[SECURITY.md](SECURITY.md).
+Код распространяется по лицензии **MIT** (см. [LICENSE](LICENSE)), сторонние библиотеки и их лицензии перечислены в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Правила участия описаны в [CONTRIBUTING.md](CONTRIBUTING.md), политика безопасности в [SECURITY.md](SECURITY.md).
 
-## Поддержать
-
-- [Boosty](https://boosty.to/faferer)
-- [GitHub Issues](https://github.com/Faferer/Text-into-circle/issues)
+Вопросы и баги принимаются в [GitHub Issues](https://github.com/Faferer/Text-into-circle/issues), поддержать автора можно на [Boosty](https://boosty.to/faferer).
