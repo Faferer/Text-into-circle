@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://faferer.github.io/Text-into-circle/"><img src="https://img.shields.io/badge/GitHub%20Pages-open-16a34a?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages"></a>
-  <a href="tests/smoke.mjs"><img src="https://img.shields.io/badge/Tests-Playwright-16a34a?style=for-the-badge" alt="Playwright tests"></a>
+  <a href="https://github.com/Faferer/Text-into-circle/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Faferer/Text-into-circle/ci.yml?branch=main&style=for-the-badge&logo=github&label=Tests" alt="CI Tests"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-3b82f6?style=for-the-badge" alt="MIT License"></a>
   <img src="https://img.shields.io/badge/JavaScript-Vanilla-f7df1e?style=for-the-badge&logo=javascript&logoColor=000" alt="Vanilla JavaScript">
   <img src="https://img.shields.io/badge/MathJax-3.2.2-0f172a?style=for-the-badge" alt="MathJax 3.2.2">
