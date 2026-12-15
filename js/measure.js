@@ -189,10 +189,11 @@
         if (!rendered) {
           /* формулу отрисовать не удалось — показываем как текст */
           const fallback = { ...style, family: 'mono' };
+          const fallbackText = run.display ? `$$${run.tex}$$` : `$${run.tex}$`;
           atoms.push({
             kind: 'text',
-            text: run.display ? `$$${run.tex}$$` : `$${run.tex}$`,
-            w: textWidth(run.tex, fallback),
+            text: fallbackText,
+            w: textWidth(fallbackText, fallback),
             asc: metricsFor(fallback).asc,
             desc: metricsFor(fallback).desc,
             font: fontString(fallback),

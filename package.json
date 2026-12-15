@@ -1,0 +1,16 @@
+{
+  "name": "krug-circle-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns text and Markdown into round PNG images, fully offline in the browser.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node tests/smoke.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
