@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Krug — text and Markdown to round PNGs" width="100%">
+  <img src="assets/readme-banner.png" alt="Krug — text and Markdown to round PNGs" width="100%">
 </p>
 
 <p align="center"><strong>Turns text and Markdown into round PNG images.</strong></p>

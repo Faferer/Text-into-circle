@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-banner.svg" alt="Круг — текст и Markdown в круглые PNG" width="100%">
+  <img src="assets/readme-banner.png" alt="Круг — текст и Markdown в круглые PNG" width="100%">
 </p>
 
 <p align="center"><strong>Превращает текст и Markdown в круглые PNG-картинки.</strong></p>
