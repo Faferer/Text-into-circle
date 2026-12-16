@@ -163,6 +163,42 @@ async function main() {
     assert(!/Ошибка/.test(status), `Generation failed: ${status}`);
     assert(canvases > 0, 'No preview pages were rendered');
 
+    /* Длинная инлайн-формула не должна ни вылезать за круг, ни оставлять
+       огромный вертикальный пробел из-за поиска более широкой полосы. */
+    const layoutIssues = await page.evaluate(async () => {
+      await Measure.ensureFonts('sans', 17);
+      const style = { size: 17, family: 'sans', color: '#e9e9f2', bold: false, italic: false };
+      const opts = {
+        dim: '#888', codeBg: '#222', tableLine: '#444', tableHead: '#333', accentColor: '#34d399',
+      };
+      const md = 'Текст перед длинной формулой, чтобы занять несколько строк. '
+        + '$\\beta=4\\pi(D_1+D_2)(a_1+a_2)=8k_BT/(3\\eta)$, затем продолжение текста.';
+      const blocks = MD.parse(md);
+      const units = await Blocks.buildUnits(blocks, style, opts);
+      const pages = Layout.layout(units, {
+        size: 520, padding: 18, fontSize: 17, lineHeight: 1.55, align: 'center',
+      });
+      const issues = [];
+      const lineBox = Math.round(17 * 1.55);
+      for (const p of pages) {
+        let prevBaseline = null;
+        for (const it of p.items) {
+          if (it.type !== 'line') continue;
+          if (prevBaseline !== null && it.y - prevBaseline > lineBox * 2 + 4) {
+            issues.push(`gap ${Math.round(it.y - prevBaseline)}px`);
+          }
+          prevBaseline = it.y;
+          for (const e of it.atoms) {
+            if (e.atom.kind !== 'space' && e.x + e.atom.w > it.right + 0.5) {
+              issues.push(`overflow ${e.atom.kind} ${Math.round(e.atom.w)}px`);
+            }
+          }
+        }
+      }
+      return issues;
+    });
+    assert(layoutIssues.length === 0, `Layout issues: ${layoutIssues.join(', ')}`);
+
     assert(pageErrors.length === 0, `Page errors: ${pageErrors.join(' | ')}`);
     assert(consoleErrors.length === 0, `Console errors: ${consoleErrors.join(' | ')}`);
     assert(failedRequests.length === 0, `Failed requests: ${failedRequests.join(' | ')}`);

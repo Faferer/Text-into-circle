@@ -41,6 +41,21 @@
     ];
   }
 
+  /* Уменьшает формулу-атом под доступную ширину строки.
+     Без этого длинные инлайн-формулы не помещаются в круг и layout
+     сдвигает строку далеко вниз к центру, оставляя огромный пробел. */
+  function shrinkMathAtom(atom, maxW) {
+    if (atom.kind !== 'math' || atom.w <= maxW || maxW <= 0) return null;
+    const k = maxW / atom.w;
+    return {
+      ...atom,
+      w: atom.w * k,
+      h: atom.h * k,
+      asc: atom.asc * k,
+      desc: atom.desc * k,
+    };
+  }
+
   function layout(units, cfg) {
     const { size, padding, fontSize, lineHeight, align } = cfg;
 
@@ -180,19 +195,43 @@
         /* если полоса слишком узкая — спускаемся ниже */
         if (bandSpan(CY, effR, y1, y2) < fontSize * 0.6) { y += 1; continue; }
 
-        /* первое слово строки не должно резаться: ищем полосу пошире */
+        /* первое слово строки не должно резаться: ищем полосу пошире.
+           Искать имеет смысл только в верхней половине круга (до центра):
+           ниже центр полоса только сужается, а длинный проход вниз давал
+           огромные вертикальные пробелы. Формулы не двигаем — их ужимаем
+           по фактической ширине строки (см. shrinkMathAtom). */
         const nextAtom = atoms[ai];
-        if (nextAtom && nextAtom.kind !== 'space' && nextAtom.kind !== 'br') {
+        if (nextAtom && nextAtom.kind === 'text' && y1 < CY) {
           let probeY = y1;
-          let guard = 0;
-          while (guard < 60) {
-            const half = bandSpan(CY, effR, probeY, probeY + lineBox);
-            const avail = half * 2 - extraLeft;
-            if (avail >= nextAtom.w || avail >= maxChord - extraLeft) break;
+          const probeLimit = Math.min(bottom - lineBox, CY);
+          while (probeY < probeLimit) {
+            const avail = bandSpan(CY, effR, probeY, probeY + lineBox) * 2 - extraLeft;
+            if (avail >= nextAtom.w) break;
             probeY += 2;
-            guard++;
           }
-          if (probeY > y1 && probeY + lineBox <= bottom + 0.5) {
+          if (probeY > y1 && probeY <= probeLimit &&
+              bandSpan(CY, effR, probeY, probeY + lineBox) * 2 - extraLeft >= nextAtom.w) {
+            y = probeY;
+            y1 = probeY;
+            y2 = probeY + lineBox;
+          }
+        }
+
+        /* Формула в начале пустой страницы: спускаемся к центру круга,
+           где хорда шире, чтобы не ужимать её до нечитаемого размера.
+           Выше текста на странице нет, поэтому это не создаёт пробел
+           между строками. */
+        if (nextAtom && nextAtom.kind === 'math' && page.items.length === 0 && y1 < CY) {
+          const curAvail = bandSpan(CY, effR, y1, y2) * 2 - extraLeft;
+          if (curAvail < nextAtom.w) {
+            const targetW = Math.min(nextAtom.w, maxChord - extraLeft);
+            const limit = Math.max(y1, Math.min(bottom - lineBox, CY - lineBox / 2));
+            let probeY = y1;
+            while (probeY < limit) {
+              const avail = bandSpan(CY, effR, probeY, probeY + lineBox) * 2 - extraLeft;
+              if (avail >= targetW) break;
+              probeY = Math.min(limit, probeY + 2);
+            }
             y = probeY;
             y1 = probeY;
             y2 = probeY + lineBox;
@@ -241,6 +280,17 @@
               lineAtoms.push({ atom: parts[0], x });
               x += parts[0].w;
               atoms[ai] = parts[1];
+              break;
+            }
+            const shrunk = shrinkMathAtom(a, right - x);
+            if (shrunk) {
+              /* в нижней части круга хорда сужается: слишком сильное
+                 ужатие читается хуже, чем перенос формулы на новую страницу */
+              if (shrunk.w < a.w * 0.55 && page.items.length > 0 && y1 >= CY - lineBox) break;
+              atoms[ai] = shrunk;
+              lineAtoms.push({ atom: shrunk, x });
+              x += shrunk.w;
+              ai++;
               break;
             }
             lineAtoms.push({ atom: a, x });
